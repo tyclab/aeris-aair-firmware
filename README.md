@@ -6,10 +6,9 @@ panel: the tycstation squid is the fan gauge.
 
 This is a fork of [CliffLin/aeris-aair-air-purifier](https://github.com/CliffLin/aeris-aair-air-purifier),
 which in turn builds on [mjaymeyer/aeris-aair-home-assistant](https://github.com/mjaymeyer/aeris-aair-home-assistant).
-The control core, web API and MQTT namespace are theirs; the generic fixes
-below are offered back upstream as pull requests. Licence stays GPL-3.
+The control core, web API and MQTT namespace come from those projects. Licence: GPL-3.
 
-## What this flavour changes
+## Panel and controls
 
 Panel
 
@@ -30,9 +29,8 @@ Board
   section 6 for the first-party teardown of the EC_UI board.
 - Filter lifetime as a persisted wall-clock countdown, published in minutes,
   settable in days.
-- Serial provisioning line for headless setup (no SoftAP dance).
-- Publish queue sized for a full state burst; the old size silently dropped
-  one topic per cycle.
+- USB serial provisioning for headless setup.
+- The MQTT publish queue holds a full state burst.
 
 Interfaces added on top of upstream v2 (`aeris/v2/<device_id>/...`, see
 `docs/interfaces.md`):
