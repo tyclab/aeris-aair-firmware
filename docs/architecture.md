@@ -10,15 +10,15 @@
 - `src/net/*`: Wi-Fi lifecycle, MQTT v2 transport, Web API config endpoints.
 - `src/util/*`: shared utilities (CRC32, moving average).
 
-## Scheduler Order
-1. Drain pending commands.
-2. Poll buttons and enqueue commands.
-3. Poll sensor stream and parse packets.
-4. Serve Web API.
-5. Tick Wi-Fi manager.
-6. Tick MQTT manager.
-7. Periodic report aggregation and health publish.
-8. Apply hardware outputs.
+## Scheduler order
+
+`AppController::tick()` in `src/app/app_controller.cpp` services these in order:
+
+1. USB serial provisioning in setup mode, then the display.
+2. Pending commands, button input and any command the button enqueues.
+3. Sensor samples, then network services (web, OTA when ready, Wi-Fi and MQTT).
+4. Report aggregation, health publication and filter lifetime.
+5. A pending state publication when its minimum interval has elapsed, then hardware outputs.
 
 ## SettingsV2 Lifecycle
 - Boot: `load -> validate crc/magic/version/length`.
