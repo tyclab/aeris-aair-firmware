@@ -39,8 +39,11 @@ are submodules under `lib/`.
 git clone --recurse-submodules https://github.com/tyclab/aeris-aair-firmware
 git clone --branch v2.3.1 https://github.com/particle-iot/device-os.git
 git -C device-os submodule update --init --recursive
-make -C aeris-aair-firmware DEVICE_OS=$PWD/device-os    # -> target/src.bin
+make -C aeris-aair-firmware DEVICE_OS=$PWD/device-os
 ```
+
+The image is `aeris-aair-firmware/target/aeris-aair-firmware.bin`: Device OS names it after the
+checkout's folder.
 
 `make` stamps each build (`firmware_build` in `/api/v2/state`), so two units running unreleased
 work can be told apart. The `Firmware` workflow builds every pull request and push to `main` with
@@ -48,11 +51,11 @@ the pinned Device OS and toolchain; no workflow flashes a device.
 
 ## Flash
 
-Over USB (DFU):
+The commands run in `aeris-aair-firmware/`. Over USB (DFU):
 
 ```bash
 stty -F /dev/ttyACM0 14400            # opening at 14400 baud enters DFU
-dfu-util -d 2b04:d006 -a 0 -s 0x080A0000:leave -D target/src.bin
+dfu-util -d 2b04:d006 -a 0 -s 0x080A0000:leave -D target/aeris-aair-firmware.bin
 ```
 
 Flash map: `0x08020000` system-part1, `0x08060000` system-part2, `0x080A0000` application.
@@ -60,7 +63,7 @@ Flash map: `0x08020000` system-part1, `0x08060000` system-part2, `0x080A0000` ap
 Over Wi-Fi, once the unit runs a build with the update listener and has an `ota_pass`:
 
 ```bash
-OTA_PASS=… tools/ota.py <unit-ip> target/src.bin
+OTA_PASS=… tools/ota.py <unit-ip> target/aeris-aair-firmware.bin
 ```
 
 The secret never crosses the wire (challenge and response), and Device OS checks the image before

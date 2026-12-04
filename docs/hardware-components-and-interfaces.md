@@ -22,9 +22,10 @@ first-party teardown of one unit; section 4 is an external teardown not checked 
 - **Display:** ST7789, 320 × 240, behind a portrait oval aperture that clips the corners. The panel
   is wired BGR; the driver sets MADCTL for it. Layout constants are at the top of
   `src/drivers/display_driver.cpp`; fan and PM positions are also runtime settings.
-- **Buttons:** debounce 40 ms, a command on press (low to high). Up and down step the fan 5 % and
-  repeat after 500 ms every 150 ms. AirQ: short press toggles the display, 3 s toggles Wi-Fi.
-  Power: short press toggles the purifier, 8 s erases Wi-Fi and reboots into setup mode.
+- **Buttons:** debounce 40 ms. Up and down step the fan 5 % on press and, while held, repeat after
+  500 ms every 150 ms. AirQ and Power act on release before their long press: AirQ toggles the
+  display, Power the purifier. Held 3 s, AirQ toggles Wi-Fi; held 8 s, Power erases Wi-Fi and
+  reboots into setup mode. Both long presses act while held, and their release does nothing.
 - **Key lights:** a shift register, LSB first; two LEDs per button: `0x03` power, `0x0C` AirQ,
   `0x30` down, `0xC0` up (verified on hardware). Software PWM on a 1 ms timer gives five duty
   levels at 250 Hz. Left unclocked, the register powers up with random contents.

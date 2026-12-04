@@ -52,7 +52,7 @@ flowchart TD
 - The controller applies key-light, status LED, screen light, filter, OTA arming and Wi-Fi commands
   itself; `CommandRouter` applies fan, lights, power, reboot and DFU.
 - A state report goes out when state changed and at least 400 ms passed since the last one; the
-  PM averages refresh every 5 s. The MQTT publish queue holds 24 messages.
+  PM averages refresh every 5 s. The MQTT publish queue holds 23 messages.
 
 ## One scheduler pass
 
