@@ -2,7 +2,7 @@
 """Flash the application over Wi-Fi: arm the unit, answer its challenge, send the image.
 
 Usage:
-  OTA_PASS=... ota.py <host> <target/src.bin> [port]
+  OTA_PASS=... ota.py <host> <target/aeris-aair-firmware.bin> [port]
 
 POST /api/v2/system/update opens a 60 s listener. The unit sends a nonce; the
 reply is sha256(OTA_PASS + nonce + cnonce), ESPHome style, so the password
